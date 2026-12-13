@@ -9,7 +9,20 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Mostrar ficheiros
+        run: |
+          pwd
+          git branch
+          git log -1 --oneline
+          echo "--- manifesto ---"
+          ls -la app/src/main/AndroidManifest.xml || true
+          echo "--- todos os manifestos ---"
+          find . -name "AndroidManifest.xml"
 
       - uses: actions/setup-java@v4
         with:

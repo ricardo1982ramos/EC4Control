@@ -27,7 +27,8 @@ data class CarState(
     val rangeKm: Int = 248,
     val charging: Boolean = false,
     val locked: Boolean = true,
-    val climateOn: Boolean = false
+    val climateOn: Boolean = false,
+    val lightsOn: Boolean = false
 )
 
 @Composable
@@ -73,6 +74,7 @@ fun EC4App() {
                         state = state.copy(climateOn = !state.climateOn)
                     }
                     ControlButton("Luzes", Modifier.weight(1f)) {
+    state = state.copy(lightsOn = !state.lightsOn)
                     }
                 }
 
@@ -130,6 +132,8 @@ fun CarCard(state: CarState) {
                     append(if (state.locked) "Trancado" else "Aberto")
                     append(" · ")
                     append(if (state.climateOn) "AC ligado" else "AC desligado")
+                    append(" · ")
+                    append(if (state.lightsOn) "Luzes ligadas" else "Luzes apagadas")
                 },
                 color = Color(0xFF9FB0C3),
                 fontSize = 14.sp
